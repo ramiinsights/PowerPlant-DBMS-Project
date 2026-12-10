@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Overview · PowerGrid{% endblock %}
+{% block heading %}System Overview{% endblock %}
+{% block content %}
+<section class="welcome"><div><p class="eyebrow light">POWER GENERATION & DISTRIBUTION</p><h2>Power Plant Overview</h2><p>Monitor the records stored in your Power Plant database.</p></div><div class="welcome-symbol">ϟ</div></section>
+<section class="kpi-grid">
+  <article class="kpi"><div class="kpi-top"><span>Installed Capacity</span><span class="kpi-icon blue">▥</span></div><strong>{{ kpis.capacity }} <small>MW</small></strong><p>Across listed plants</p></article>
+  <article class="kpi"><div class="kpi-top"><span>Recorded Demand</span><span class="kpi-icon orange">⌁</span></div><strong>{{ kpis.demand }} <small>MW</small></strong><p>Sum of demand records</p></article>
+  <article class="kpi"><div class="kpi-top"><span>Power Plants</span><span class="kpi-icon green">⌂</span></div><strong>{{ kpis.plants }}</strong><p>Plant records in database</p></article>
+  <article class="kpi"><div class="kpi-top"><span>Generating Units</span><span class="kpi-icon violet">ϟ</span></div><strong>{{ kpis.units }}</strong><p>Registered units</p></article>
+</section>
+<section class="chart-grid">
+  <article class="panel"><div class="panel-heading"><div><h3>Recorded Generation by Date</h3><p>Sum of entries for each date, not live output</p></div><span class="panel-tag">HISTORY</span></div><div class="chart-wrap"><canvas id="generationChart"></canvas></div></article>
+  <article class="panel"><div class="panel-heading"><div><h3>Demand by Area</h3><p>Demand records grouped by area</p></div></div><div class="chart-wrap"><canvas id="demandChart"></canvas></div></article>
+</section>
+<section class="panel table-panel"><div class="panel-heading"><div><h3>Latest Generation Records</h3><p>Most recent entries saved in MySQL</p></div><a class="text-link" href="{{ url_for('generation') }}">View all →</a></div>
+<div class="table-scroll"><table><thead><tr><th>Record ID</th><th>Plant</th><th>Generating Unit</th><th>Recorded MW</th><th>Date</th></tr></thead><tbody>
+{% for row in latest_generation %}<tr><td class="id-cell">{{ row.generation_id }}</td><td>{{ row.plant_name }}</td><td>{{ row.unit_name }}</td><td><strong>{{ row.generation_mw }}</strong> MW</td><td>{{ row.generation_date }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No generation records found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<div class="note">ⓘ Generation values are displayed as database records. Confirm whether readings are separate time readings or daily totals before using them as current generation.</div>
+<script>
+const genLabels = {{ generation_by_date | map(attribute='generation_date') | map('string') | list | tojson }};
+const genValues = {{ generation_by_date | map(attribute='recorded_mw') | list | tojson }};
+const areaLabels = {{ demand_by_area | map(attribute='area_name') | list | tojson }};
+const areaValues = {{ demand_by_area | map(attribute='demand_mw') | list | tojson }};
+new Chart(document.getElementById('generationChart'), {type:'line',data:{labels:genLabels,datasets:[{label:'Recorded MW',data:genValues,borderColor:'#4d8dff',backgroundColor:'rgba(77,141,255,.12)',fill:true,tension:.35,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#253246'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('demandChart'), {type:'bar',data:{labels:areaLabels,datasets:[{label:'Demand MW',data:areaValues,backgroundColor:['#38c6a3','#4d8dff','#a78bfa','#f6ad55'],borderRadius:7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#253246'}},x:{grid:{display:false}}}}});
+</script>
+{% endblock %}

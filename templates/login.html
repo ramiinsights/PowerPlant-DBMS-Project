@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}User Login | PowerGrid{% endblock %}
+{% block heading %}User Login{% endblock %}
+
+{% block content %}
+
+<div class="form-card" style="max-width: 480px; margin: 40px auto;">
+
+    <h2>Welcome Back</h2>
+
+    <p>Login to access the PowerGrid Dashboard.</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="submit" class="button">
+            Login
+        </button>
+
+    </form>
+
+    <p style="margin-top: 20px;">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Register here</a>
+    </p>
+
+    <p>
+        <a href="{{ url_for('admin_login') }}">Admin Login</a>
+    </p>
+
+</div>
+
+{% endblock %}

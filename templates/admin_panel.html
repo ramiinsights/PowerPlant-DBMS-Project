@@ -1,0 +1,121 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Panel | PowerGrid{% endblock %}
+{% block heading %}Admin Daily Data Entry{% endblock %}
+
+{% block content %}
+
+<div class="form-card" style="max-width: 850px; margin: 25px auto; padding: 25px;">
+
+    <h2>Daily Generation & Demand Entry</h2>
+    <p>Enter daily power generation and area-wise electricity demand.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin_panel') }}">
+
+        <div style="margin-bottom: 25px;">
+            <label for="entry_date">Entry Date</label>
+            <input
+                type="date"
+                id="entry_date"
+                name="entry_date"
+                required
+                style="width: 100%;"
+            >
+        </div>
+
+        <h3>Power Generation</h3>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+
+            <div>
+                <label for="u001_generation">
+                    Generating Unit 1 (U001) — MW
+                </label>
+                <input
+                    type="number"
+                    id="u001_generation"
+                    name="u001_generation"
+                    min="0"
+                    step="1"
+                    placeholder="Enter U001 generation"
+                    required
+                    style="width: 100%;"
+                >
+            </div>
+
+            <div>
+                <label for="u002_generation">
+                    Generating Unit 2 (U002) — MW
+                </label>
+                <input
+                    type="number"
+                    id="u002_generation"
+                    name="u002_generation"
+                    min="0"
+                    step="1"
+                    placeholder="Enter U002 generation"
+                    required
+                    style="width: 100%;"
+                >
+            </div>
+
+        </div>
+
+        <h3 style="margin-top: 30px;">Area-wise Electricity Demand</h3>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+
+            <div>
+                <label for="mirpur_demand">
+                    Mirpur (A001) — MW
+                </label>
+                <input
+                    type="number"
+                    id="mirpur_demand"
+                    name="mirpur_demand"
+                    min="0"
+                    step="1"
+                    placeholder="Enter Mirpur demand"
+                    required
+                    style="width: 100%;"
+                >
+            </div>
+
+            <div>
+                <label for="uttara_demand">
+                    Uttara (A002) — MW
+                </label>
+                <input
+                    type="number"
+                    id="uttara_demand"
+                    name="uttara_demand"
+                    min="0"
+                    step="1"
+                    placeholder="Enter Uttara demand"
+                    required
+                    style="width: 100%;"
+                >
+            </div>
+
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button type="submit" class="button">
+                Save Daily Data
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

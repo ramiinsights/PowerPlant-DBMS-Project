@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Dashboard Error{% endblock %}{% block heading %}Could not load page{% endblock %}{% block content %}<section class="panel error-panel"><h2>Something needs checking</h2><p>Check that MySQL is running, the .env settings are correct, and table/column names match your database.</p><pre>{{ message }}</pre></section>{% endblock %}

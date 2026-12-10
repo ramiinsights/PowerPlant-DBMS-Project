@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Login | PowerGrid{% endblock %}
+{% block heading %}Administrator Login{% endblock %}
+
+{% block content %}
+
+<div class="form-card" style="max-width: 480px; margin: 40px auto;">
+
+    <h2>Admin Access</h2>
+
+    <p>
+        Login with your administrator account to manage
+        daily power generation and electricity demand records.
+    </p>
+
+    <form method="POST" action="{{ url_for('admin_login') }}">
+
+        <label for="username">Admin Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter admin username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter admin password"
+            required
+        >
+
+        <button type="submit" class="button">
+            Admin Login
+        </button>
+
+    </form>
+
+    <p style="margin-top: 20px;">
+        Regular user?
+        <a href="{{ url_for('login') }}">User Login</a>
+    </p>
+
+</div>
+
+{% endblock %}

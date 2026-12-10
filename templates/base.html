@@ -1,0 +1,152 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Power Plant Control Center{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="shell">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">⚡</span>
+            <div>
+                <strong>PowerGrid</strong>
+                <small>DBMS CONTROL CENTER</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">
+                ▦ <span>Overview</span>
+            </a>
+
+            <a href="{{ url_for('plants') }}"
+               class="{{ 'active' if request.endpoint == 'plants' else '' }}">
+                ▥ <span>Plants & Units</span>
+            </a>
+
+            <a href="{{ url_for('generation') }}"
+               class="{{ 'active' if request.endpoint == 'generation' else '' }}">
+                ϟ <span>Generation</span>
+            </a>
+
+            <a href="{{ url_for('distribution') }}"
+               class="{{ 'active' if request.endpoint == 'distribution' else '' }}">
+                ⌁ <span>Distribution & Demand</span>
+            </a>
+
+            <a href="{{ url_for('maintenance') }}"
+               class="{{ 'active' if request.endpoint == 'maintenance' else '' }}">
+                ⚙ <span>Maintenance & Outage</span>
+            </a>
+
+            {% if session.get('admin_id') %}
+                <a href="{{ url_for('admin_panel') }}"
+                   class="{{ 'active' if request.endpoint == 'admin_panel' else '' }}">
+                    ✚ <span>Daily Data Entry</span>
+                </a>
+            {% endif %}
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span> Local database app
+            <small>Python · Flask · MySQL</small>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <span class="eyebrow">POWER SYSTEMS / DBMS</span>
+                <h1>{% block heading %}Overview{% endblock %}</h1>
+            </div>
+
+            <div class="top-actions">
+
+                <span class="live-pill">
+                    <i></i> DATABASE
+                </span>
+
+                <a class="refresh" href="{{ request.path }}">
+                    ↻ Refresh
+                </a>
+
+                {% if session.get('admin_id') %}
+
+                    <span class="admin-user">
+                        Admin: {{ session.get('admin_username') }}
+                    </span>
+
+                    <form method="POST" action="{{ url_for('admin_logout') }}">
+                        <button type="submit">Logout</button>
+                    </form>
+
+                {% elif session.get('user_id') %}
+
+                    <span class="admin-user">
+                        User: {{ session.get('username') }}
+                    </span>
+
+                    <form method="POST" action="{{ url_for('logout') }}">
+                        <button type="submit">Logout</button>
+                    </form>
+
+                {% else %}
+
+                    <a class="refresh" href="{{ url_for('login') }}">
+                        Login
+                    </a>
+
+                    <a class="refresh" href="{{ url_for('register') }}">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </header>
+
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        {% block content %}{% endblock %}
+
+
+        <footer>
+            Power Plant Database Management System
+            <span>Local academic project · Not a live SCADA system</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
