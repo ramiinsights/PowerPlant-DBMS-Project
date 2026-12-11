@@ -1,0 +1,2 @@
+line_id,line_name,voltage_kv,distance_km,capacity_mw,status
+TL001,Dhaka Transmission Line,230,75,500,Active

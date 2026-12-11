@@ -1,0 +1,3 @@
+feeder_id,feeder_name,area,voltage_kv,status
+FD001,Mirpur Feeder,Mirpur,33,Active
+FD002,Uttara Feeder,Uttara,33,Active
